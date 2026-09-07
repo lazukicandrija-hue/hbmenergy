@@ -24,8 +24,8 @@ const steps = [
   },
   {
     id: '04',
-    title: 'Garancija',
-    description: 'Garantujemo kvalitet i sigurnost rada.',
+    title: 'Garancija i servis',
+    description: 'Garantujemo kvalitet izvedenih radova i pružamo servis i održavanje za dugotrajan i pouzdan rad sistema.',
     icon: ShieldCheck,
   },
 ];
