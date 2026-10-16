@@ -2,8 +2,15 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { MapPin, Zap, ChevronDown } from 'lucide-react';
+import { ShieldCheck, Globe, Headphones, Award, ChevronDown } from 'lucide-react';
 import { useState, useEffect } from 'react';
+
+const trustBadges = [
+  { icon: ShieldCheck, label: 'Pouzdanost i kvalitet' },
+  { icon: Globe, label: 'Sveobuhvatna rešenja' },
+  { icon: Headphones, label: 'Podrška kada vam je potrebna' },
+  { icon: Award, label: 'Proveren kvalitet usluga' },
+];
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -154,11 +161,24 @@ export default function Hero() {
         {/* Trust Badges */}
         <motion.div
           variants={itemVariants}
-          className="flex items-center gap-2 text-sm text-gray-200 mb-10 bg-white/10 backdrop-blur-md px-6 py-2.5 rounded-full border border-white/20 shadow-xl shadow-black/20"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 w-full max-w-4xl mb-10"
         >
-          <MapPin className="w-4 h-4 text-bhm-orange" />
-          <span className="font-medium">Srbija</span>
-          <Zap className="w-4 h-4 text-blue-400 ml-1 drop-shadow-[0_0_5px_rgba(59,130,246,0.8)]" />
+          {trustBadges.map((badge) => {
+            const Icon = badge.icon;
+            return (
+              <div
+                key={badge.label}
+                className="flex items-center gap-3.5 text-left bg-white/[0.06] hover:bg-white/[0.1] backdrop-blur-md px-4 py-3 rounded-xl border border-white/10 hover:border-bhm-orange/40 transition-all duration-300 shadow-lg shadow-black/20"
+              >
+                <div className="w-10 h-10 rounded-lg bg-[#0F1E33] border border-bhm-orange/30 flex items-center justify-center shrink-0 shadow-inner">
+                  <Icon className="w-5 h-5 text-bhm-orange" />
+                </div>
+                <span className="text-sm font-semibold text-white leading-snug">
+                  {badge.label}
+                </span>
+              </div>
+            );
+          })}
         </motion.div>
 
         {/* CTA Button */}
