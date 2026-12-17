@@ -2,15 +2,20 @@
 
 import React from "react";
 import { Phone, Mail } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translations } from "@/data/translations";
 
 export default function FloatingContact() {
+  const { lang } = useLanguage();
+  const t = translations[lang].floating;
+
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
       {/* Phone */}
       <a
         href="tel:+381692737737"
         className="w-12 h-12 bg-bhm-dark border border-white/10 rounded-full flex items-center justify-center text-gray-300 hover:text-white hover:bg-bhm-orange hover:border-bhm-orange transition-all duration-300 shadow-lg group relative"
-        title="Pozovite nas"
+        title={t.callTitle}
       >
         <Phone className="w-5 h-5" />
         <span className="absolute right-full mr-4 bg-bhm-dark border border-white/10 px-3 py-1.5 rounded-lg text-sm font-medium opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all whitespace-nowrap text-white">
@@ -22,7 +27,7 @@ export default function FloatingContact() {
       <a
         href="viber://chat?number=%2B381692737737"
         className="w-12 h-12 bg-bhm-dark border border-white/10 rounded-full flex items-center justify-center text-gray-300 hover:text-white hover:bg-[#7360F2] hover:border-[#7360F2] transition-all duration-300 shadow-lg group relative"
-        title="Kontaktirajte nas putem Vibera"
+        title={t.viberTitle}
       >
         <svg
           className="w-5 h-5"
@@ -41,7 +46,7 @@ export default function FloatingContact() {
       <a
         href="mailto:office@bhmenergy.rs"
         className="w-12 h-12 bg-bhm-dark border border-white/10 rounded-full flex items-center justify-center text-gray-300 hover:text-white hover:bg-bhm-orange hover:border-bhm-orange transition-all duration-300 shadow-lg group relative"
-        title="Pošaljite nam email"
+        title={t.emailTitle}
       >
         <Mail className="w-5 h-5" />
         <span className="absolute right-full mr-4 bg-bhm-dark border border-white/10 px-3 py-1.5 rounded-lg text-sm font-medium opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all whitespace-nowrap text-white">

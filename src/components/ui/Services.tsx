@@ -4,159 +4,36 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { PenTool, Network, Shield, CloudLightning, Lightbulb, Wrench, X } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translations } from "@/data/translations";
 
-const services = [
-  {
-    id: "01",
-    title: "Projektovanje i izvođenje instalacija",
-    short: "Kompletna realizacija elektroinstalacija, od tehničkog rešenja i pripreme do stručnog izvođenja na objektu.",
-    icon: PenTool,
-    image: "/images/service_01.jpg",
-    details: (
-      <>
-        <h4 className="text-xl font-semibold mb-4 text-white">Od ideje do funkcionalnog elektro sistema.</h4>
-        <p className="mb-4 text-gray-300">BHM Energy pruža usluge projektovanja, organizacije i izvođenja elektroinstalacija za stambene, poslovne i industrijske objekte.</p>
-        <p className="mb-4 text-gray-300">Radove realizujemo prema projektnoj dokumentaciji, tehničkim zahtevima i nameni objekta, uz pažljivo planiranje materijala, instalacija i dinamike izvođenja.</p>
-        <p className="mb-2 text-white font-medium">Obuhvatamo:</p>
-        <ul className="list-disc pl-5 text-gray-300 space-y-1">
-          <li>projektovanje elektroinstalacija</li>
-          <li>izvođenje elektroinstalacionih radova</li>
-          <li>napajanje i distribuciju električne energije</li>
-          <li>instalacije rasvete i utičnica</li>
-          <li>razvodne ormare i povezivanje</li>
-          <li>pripremu instalacija za različite sisteme</li>
-          <li>ispitivanje i kontrolu izvedenih instalacija</li>
-        </ul>
-      </>
-    )
-  },
-  {
-    id: "02",
-    title: "Šemiranje objekata",
-    short: "Izrada i realizacija elektro šema i povezivanje instalacija u skladu sa projektom, namenom i tehničkim zahtevima objekta.",
-    icon: Network,
-    image: "/images/service_02.jpg",
-    details: (
-      <>
-        <h4 className="text-xl font-semibold mb-4 text-white">Precizno povezivanje svakog sistema.</h4>
-        <p className="mb-4 text-gray-300">Šemiranje predstavlja važan deo realizacije elektroinstalacija, posebno kod objekata sa većim brojem sistema, uređaja i razvodnih tačaka.</p>
-        <p className="mb-4 text-gray-300">BHM Energy vrši povezivanje i organizaciju instalacija prema tehničkoj dokumentaciji i predviđenoj funkciji objekta.</p>
-        <p className="mb-2 text-white font-medium">Usluge obuhvataju:</p>
-        <ul className="list-disc pl-5 text-gray-300 space-y-1">
-          <li>izradu i čitanje elektro šema</li>
-          <li>povezivanje instalacija</li>
-          <li>šemiranje i povezivanje razvodnih ormara</li>
-          <li>obeležavanje vodova i elemenata</li>
-          <li>povezivanje opreme i uređaja</li>
-          <li>proveru ispravnosti i funkcionalnosti sistema</li>
-        </ul>
-      </>
-    )
-  },
-  {
-    id: "03",
-    title: "Slaba struja",
-    short: "Sistemi slabe struje za bezbednost, komunikaciju, kontrolu i savremeno upravljanje objektom.",
-    icon: Shield,
-    image: "/images/service_03.jpg",
-    details: (
-      <>
-        <h4 className="text-xl font-semibold mb-4 text-white">Pametni sistemi za bezbedniji i funkcionalniji prostor.</h4>
-        <p className="mb-4 text-gray-300">Sistemi slabe struje predstavljaju sastavni deo savremenih objekata. BHM Energy projektuje i izvodi instalacije za različite sisteme komunikacije, bezbednosti i kontrole.</p>
-        <p className="mb-2 text-white font-medium">U zavisnosti od potreba objekta, realizujemo:</p>
-        <ul className="list-disc pl-5 text-gray-300 space-y-1 mb-4">
-          <li>video nadzor</li>
-          <li>protivprovalne sisteme</li>
-          <li>interfonske sisteme</li>
-          <li>kontrolu pristupa</li>
-          <li>telefonske i računarske mreže</li>
-          <li>TV i druge komunikacione instalacije</li>
-          <li>pripremu instalacija za pametne sisteme</li>
-        </ul>
-        <p className="text-sm italic text-gray-500 mt-6">* Mogućnost prilagođavanja konkretnih sistema prema zahtevima klijenata.</p>
-      </>
-    )
-  },
-  {
-    id: "04",
-    title: "Gromobranska zaštita i uzemljenje",
-    short: "Projektovanje i izvođenje sistema zaštite objekta od atmosferskog pražnjenja, uz odgovarajuće uzemljenje i izjednačavanje potencijala.",
-    icon: CloudLightning,
-    image: "/images/service_04.jpg",
-    details: (
-      <>
-        <h4 className="text-xl font-semibold mb-4 text-white">Zaštita objekta počinje pravilno izvedenim sistemom.</h4>
-        <p className="mb-4 text-gray-300">Projektujemo i izvodimo sisteme gromobranske zaštite i uzemljenja za stambene, poslovne i industrijske objekte.</p>
-        <p className="mb-4 text-gray-300">Posebnu pažnju posvećujemo pravilnom izvođenju sistema, povezivanju svih elemenata i bezbednosti objekta i instalacija.</p>
-        <p className="mb-2 text-white font-medium">Obuhvatamo:</p>
-        <ul className="list-disc pl-5 text-gray-300 space-y-1">
-          <li>gromobranske instalacije</li>
-          <li>uzemljenje objekta</li>
-          <li>temeljne uzemljivače</li>
-          <li>povezivanje i izjednačavanje potencijala</li>
-          <li>izvođenje instalacija prema projektnoj dokumentaciji</li>
-          <li>kontrolu i ispitivanje sistema</li>
-        </ul>
-      </>
-    )
-  },
-  {
-    id: "05",
-    title: "Rasveta",
-    short: "Projektovanje i izvođenje funkcionalnih i dekorativnih sistema rasvete, prilagođenih nameni i karakteristikama prostora.",
-    icon: Lightbulb,
-    image: "/images/service_05.jpg",
-    details: (
-      <>
-        <h4 className="text-xl font-semibold mb-4 text-white">Svetlo koje prati funkciju prostora.</h4>
-        <p className="mb-4 text-gray-300">Od osnovne funkcionalne rasvete do kompleksnih sistema osvetljenja, BHM Energy realizuje rasvetu prilagođenu nameni, karakteristikama i zahtevima objekta.</p>
-        <p className="mb-2 text-white font-medium">Radimo:</p>
-        <ul className="list-disc pl-5 text-gray-300 space-y-1">
-          <li>unutrašnju rasvetu</li>
-          <li>spoljašnju rasvetu</li>
-          <li>poslovnu i industrijsku rasvetu</li>
-          <li>dekorativnu rasvetu</li>
-          <li>LED sisteme</li>
-          <li>rasvetu zajedničkih prostora</li>
-          <li>povezivanje i upravljanje rasvetom</li>
-        </ul>
-      </>
-    )
-  },
-  {
-    id: "06",
-    title: "Servis i održavanje",
-    short: "Redovno i interventno održavanje elektroinstalacija, dijagnostika problema, otklanjanje kvarova i briga o pouzdanosti sistema.",
-    icon: Wrench,
-    image: "/images/service_06.jpg",
-    details: (
-      <>
-        <h4 className="text-xl font-semibold mb-4 text-white">Pouzdane instalacije zahtevaju kontinuiranu brigu.</h4>
-        <p className="mb-4 text-gray-300">Pored izvođenja novih sistema, BHM Energy pruža servis i održavanje postojećih elektroinstalacija i sistema.</p>
-        <p className="mb-4 text-gray-300">Cilj je da se potencijalni problemi uoče na vreme, kvarovi brzo otklone, a sistemi održavaju sigurnim i funkcionalnim.</p>
-        <p className="mb-2 text-white font-medium">Usluge uključuju:</p>
-        <ul className="list-disc pl-5 text-gray-300 space-y-1">
-          <li>dijagnostiku kvarova</li>
-          <li>popravke elektroinstalacija</li>
-          <li>servis elektro opreme</li>
-          <li>proveru i održavanje razvodnih ormara</li>
-          <li>zamenu dotrajalih elemenata</li>
-          <li>održavanje rasvete</li>
-          <li>preventivne preglede i održavanje</li>
-          <li>interventne popravke</li>
-        </ul>
-      </>
-    )
-  }
+const serviceMeta = [
+  { id: "01", icon: PenTool, image: "/images/service_01.jpg" },
+  { id: "02", icon: Network, image: "/images/service_02.jpg" },
+  { id: "03", icon: Shield, image: "/images/service_03.jpg" },
+  { id: "04", icon: CloudLightning, image: "/images/service_04.jpg" },
+  { id: "05", icon: Lightbulb, image: "/images/service_05.jpg" },
+  { id: "06", icon: Wrench, image: "/images/service_06.jpg" },
 ];
 
 const Services = () => {
-  const [selectedService, setSelectedService] = useState<typeof services[0] | null>(null);
+  const [selectedServiceId, setSelectedServiceId] = useState<string | null>(null);
+  const { lang } = useLanguage();
+  const t = translations[lang].services;
 
-  // Close modal on escape key
+  const services = t.items.map((item, idx) => ({
+    ...item,
+    icon: serviceMeta[idx].icon,
+    image: serviceMeta[idx].image,
+  }));
+
+  const selectedService = selectedServiceId
+    ? services.find((s) => s.id === selectedServiceId) || null
+    : null;
+
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedService(null);
+      if (e.key === 'Escape') setSelectedServiceId(null);
     };
     window.addEventListener('keydown', handleEsc);
     return () => window.removeEventListener('keydown', handleEsc);
@@ -166,22 +43,22 @@ const Services = () => {
     <section id="services" className="py-24 relative">
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
-          <motion.h2 
+          <motion.h2
             initial={{ opacity: 0, y: -20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400"
           >
-            Usluge
+            {t.heading}
           </motion.h2>
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: -20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ delay: 0.1 }}
             className="text-gray-400 mt-4 max-w-2xl mx-auto"
           >
-            Kompletna elektroenergetska rešenja, od projektovanja do izvođenja, puštanja u rad i održavanja.
+            {t.subheading}
           </motion.p>
         </div>
 
@@ -195,7 +72,7 @@ const Services = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ delay: index * 0.1, duration: 0.5 }}
-                onClick={() => setSelectedService(service)}
+                onClick={() => setSelectedServiceId(service.id)}
                 className="glow-card rounded-2xl p-0 overflow-hidden group bg-gray-900 border border-gray-800 cursor-pointer flex flex-col h-full"
               >
                 <div className="relative overflow-hidden h-48 w-full shrink-0">
@@ -206,7 +83,7 @@ const Services = () => {
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent opacity-80"></div>
-                  
+
                   <div className="absolute bottom-4 left-6 text-5xl font-black text-white/30 drop-shadow-lg">
                     {service.id}
                   </div>
@@ -217,9 +94,9 @@ const Services = () => {
                   </div>
                   <h3 className="text-xl font-bold text-white mb-3 group-hover:text-bhm-orange transition-colors">{service.title}</h3>
                   <p className="text-sm text-gray-400 leading-relaxed mb-6">{service.short}</p>
-                  
+
                   <div className="mt-auto pt-4 border-t border-white/5 flex items-center text-sm font-semibold text-bhm-orange opacity-80 group-hover:opacity-100 transition-opacity">
-                    Saznajte više <span className="ml-2">→</span>
+                    {t.learnMore} <span className="ml-2">→</span>
                   </div>
                 </div>
               </motion.div>
@@ -235,7 +112,7 @@ const Services = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelectedService(null)}
+            onClick={() => setSelectedServiceId(null)}
             className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto"
           >
             <motion.div
@@ -247,8 +124,8 @@ const Services = () => {
               className="bg-gray-900 border border-gray-800 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl relative my-8"
             >
               {/* Close Button */}
-              <button 
-                onClick={() => setSelectedService(null)}
+              <button
+                onClick={() => setSelectedServiceId(null)}
                 className="absolute top-4 right-4 z-10 bg-black/50 hover:bg-black p-2 rounded-full text-white/70 hover:text-white transition-colors"
               >
                 <X className="w-5 h-5" />
@@ -275,14 +152,26 @@ const Services = () => {
 
               {/* Modal Content */}
               <div className="p-6 md:p-8">
-                {selectedService.details}
-                
+                <h4 className="text-xl font-semibold mb-4 text-white">{selectedService.detailHeading}</h4>
+                {selectedService.paragraphs.map((p, idx) => (
+                  <p key={idx} className="mb-4 text-gray-300">{p}</p>
+                ))}
+                <p className="mb-2 text-white font-medium">{selectedService.listTitle}</p>
+                <ul className="list-disc pl-5 text-gray-300 space-y-1">
+                  {selectedService.list.map((li, idx) => (
+                    <li key={idx}>{li}</li>
+                  ))}
+                </ul>
+                {selectedService.note && (
+                  <p className="text-sm italic text-gray-500 mt-6">{selectedService.note}</p>
+                )}
+
                 <div className="mt-8 pt-6 border-t border-gray-800 flex justify-end">
-                  <button 
-                    onClick={() => setSelectedService(null)}
+                  <button
+                    onClick={() => setSelectedServiceId(null)}
                     className="px-6 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white font-medium transition-colors"
                   >
-                    Zatvori
+                    {t.close}
                   </button>
                 </div>
               </div>

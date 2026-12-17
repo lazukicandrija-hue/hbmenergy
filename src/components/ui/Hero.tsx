@@ -4,13 +4,10 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ShieldCheck, Globe, Headphones, Award, ChevronDown } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { useLanguage } from '@/context/LanguageContext';
+import { translations } from '@/data/translations';
 
-const trustBadges = [
-  { icon: ShieldCheck, label: 'Pouzdanost i kvalitet' },
-  { icon: Globe, label: 'Sveobuhvatna rešenja' },
-  { icon: Headphones, label: 'Podrška kada vam je potrebna' },
-  { icon: Award, label: 'Proveren kvalitet usluga' },
-];
+const badgeIcons = [ShieldCheck, Globe, Headphones, Award];
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -117,6 +114,9 @@ const EnergyBackground = () => {
 
 export default function Hero() {
   const [mounted, setMounted] = useState(false);
+  const { lang } = useLanguage();
+  const t = translations[lang].hero;
+
   useEffect(() => setMounted(true), []);
 
   return (
@@ -147,7 +147,8 @@ export default function Hero() {
           variants={itemVariants}
           className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 tracking-tight leading-tight drop-shadow-lg"
         >
-          <span className="text-bhm-orange drop-shadow-[0_0_15px_rgba(241,90,41,0.3)]">Elektroinstalacije</span> <span className="bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent">koje pokreću savremene prostore</span>
+          <span className="text-bhm-orange drop-shadow-[0_0_15px_rgba(241,90,41,0.3)]">{t.titleHighlight}</span>{' '}
+          <span className="bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent">{t.titleRest}</span>
         </motion.h1>
 
         {/* Subtitle */}
@@ -155,7 +156,7 @@ export default function Hero() {
           variants={itemVariants}
           className="text-lg md:text-xl text-gray-300/90 mb-10 max-w-2xl mx-auto leading-relaxed drop-shadow-md"
         >
-          Kompletno izvođenje i obnova elektroinstalacija za industrijske, poslovne i stambene objekte
+          {t.subtitle}
         </motion.p>
 
         {/* Trust Badges */}
@@ -163,18 +164,18 @@ export default function Hero() {
           variants={itemVariants}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 w-full max-w-4xl mb-10"
         >
-          {trustBadges.map((badge) => {
-            const Icon = badge.icon;
+          {t.trustBadges.map((label, idx) => {
+            const Icon = badgeIcons[idx];
             return (
               <div
-                key={badge.label}
+                key={idx}
                 className="flex items-center gap-3.5 text-left bg-white/[0.06] hover:bg-white/[0.1] backdrop-blur-md px-4 py-3 rounded-xl border border-white/10 hover:border-bhm-orange/40 transition-all duration-300 shadow-lg shadow-black/20"
               >
                 <div className="w-10 h-10 rounded-lg bg-[#0F1E33] border border-bhm-orange/30 flex items-center justify-center shrink-0 shadow-inner">
                   <Icon className="w-5 h-5 text-bhm-orange" />
                 </div>
                 <span className="text-sm font-semibold text-white leading-snug">
-                  {badge.label}
+                  {label}
                 </span>
               </div>
             );
@@ -187,7 +188,7 @@ export default function Hero() {
             href="#contact"
             className="btn-electric group relative inline-flex items-center justify-center gap-2 text-white font-semibold py-4 px-10 rounded-xl shadow-[0_0_30px_rgba(241,90,41,0.4)] hover:shadow-[0_0_50px_rgba(241,90,41,0.6)] hover:-translate-y-1 transition-all duration-300 overflow-hidden text-lg bg-gradient-to-r from-orange-600 to-bhm-orange"
           >
-            <span className="relative z-10">Zatražite ponudu</span>
+            <span className="relative z-10">{t.cta}</span>
             <div className="absolute inset-0 h-full w-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
           </Link>
         </motion.div>
@@ -199,8 +200,8 @@ export default function Hero() {
           animate={{ y: [0, 12, 0] }}
           transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
         >
-          <Link href="#services" aria-label="Scroll down" className="flex flex-col items-center gap-2 group">
-            <span className="text-xs uppercase tracking-[0.2em] text-gray-400 font-medium group-hover:text-white transition-colors">Saznajte više</span>
+          <Link href="#services" aria-label={t.scrollDown} className="flex flex-col items-center gap-2 group">
+            <span className="text-xs uppercase tracking-[0.2em] text-gray-400 font-medium group-hover:text-white transition-colors">{t.scrollDown}</span>
             <ChevronDown className="w-6 h-6 opacity-70 group-hover:opacity-100 group-hover:text-bhm-orange transition-all cursor-pointer" />
           </Link>
         </motion.div>

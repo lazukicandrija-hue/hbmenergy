@@ -2,43 +2,38 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-
-const projects = [
-  { id: 1, image: '/images/real_project_1.jpg', title: 'Industrijske instalacije i kablovski regali' },
-  { id: 2, image: '/images/real_project_2.jpg', title: 'Šemiranje razvodnih ormara' },
-  { id: 3, image: '/images/real_project_3.jpg', title: 'Slaba struja i mrežne instalacije' },
-  { id: 4, image: '/images/real_project_4.jpg', title: 'Upravljački i razvodni ormari' },
-  { id: 5, image: '/images/real_project_5.jpg', title: 'LED rasveta zajedničkih prostora' },
-  { id: 6, image: '/images/real_project_6.jpg', title: 'Rasveta hodnika stambene zgrade' },
-  { id: 7, image: '/images/real_project_7.jpg', title: 'Ulazni hol i rasveta objekta' },
-];
+import { useLanguage } from '@/context/LanguageContext';
+import { translations } from '@/data/translations';
 
 export default function Portfolio() {
+  const { lang } = useLanguage();
+  const t = translations[lang].portfolio;
+
   return (
-    <section className="py-24">
+    <section id="portfolio" className="py-24">
       <div className="section-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <motion.h2 
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-3xl md:text-4xl font-bold mb-4"
           >
-            Naši Projekti
+            {t.heading}
           </motion.h2>
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
             className="text-gray-400"
           >
-            Pogledajte neke od naših nedavnih realizacija
+            {t.subheading}
           </motion.p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project, index) => (
+          {t.projects.map((project, index) => (
             <motion.div
               key={project.id}
               initial={{ opacity: 0, y: 40 }}

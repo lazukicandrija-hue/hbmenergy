@@ -3,8 +3,13 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Mail, Phone, MapPin, Clock, Send } from 'lucide-react'
+import { useLanguage } from '@/context/LanguageContext'
+import { translations } from '@/data/translations'
 
 export default function Contact() {
+  const { lang } = useLanguage()
+  const t = translations[lang].contact
+
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -32,15 +37,13 @@ export default function Contact() {
 
     try {
       const scriptUrl = 'https://script.google.com/macros/s/AKfycbzUBWUNND-Zb8IkPp_RwWdZV8oggRxQDb55pHhJeV6vrKiuVn_P1ase06jCbC5CDJwH/exec'
-      
+
       await fetch(scriptUrl, {
         method: 'POST',
         body: formDataObj,
-        mode: 'no-cors', // Opaque request to bypass CORS restrictions of Google Apps Script
+        mode: 'no-cors',
       })
 
-      // When using no-cors mode, the response is opaque (status 0).
-      // If fetch didn't throw a network error, we consider it a success.
       setSubmitStatus('success')
       setFormData({
         name: '',
@@ -53,7 +56,7 @@ export default function Contact() {
       setTimeout(() => setSubmitStatus('idle'), 5000)
 
     } catch (error) {
-      console.error('Greška pri slanju forme:', error)
+      console.error('Error submitting form:', error)
       setSubmitStatus('error')
     } finally {
       setIsSubmitting(false)
@@ -72,8 +75,8 @@ export default function Contact() {
     <section id="contact" className="relative z-10 py-24 bg-bhm-dark-50/30">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Kontaktirajte Nas</h2>
-          <p className="text-gray-400">Opišite vaš projekat i javicemo vam se u roku od 24h</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">{t.heading}</h2>
+          <p className="text-gray-400">{t.subheading}</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
@@ -84,8 +87,8 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <h3 className="relative z-10 text-xl font-semibold text-white mb-6">Kontakt informacije</h3>
-            
+            <h3 className="relative z-10 text-xl font-semibold text-white mb-6">{t.infoHeading}</h3>
+
             <div className="relative z-10 flex flex-col mb-8">
               <div className="flex items-center gap-4 py-4 border-b border-white/5">
                 <div className="w-12 h-12 rounded-xl bg-bhm-orange/10 flex items-center justify-center">
@@ -93,21 +96,21 @@ export default function Contact() {
                 </div>
                 <div className="text-gray-300">office@bhmenergy.rs</div>
               </div>
-              
+
               <div className="flex items-center gap-4 py-4 border-b border-white/5">
                 <div className="w-12 h-12 rounded-xl bg-bhm-orange/10 flex items-center justify-center">
                   <Phone className="text-bhm-orange w-6 h-6" />
                 </div>
                 <div className="text-gray-300">+381 69 2 737 737</div>
               </div>
-              
+
               <div className="flex items-center gap-4 py-4">
                 <div className="w-12 h-12 rounded-xl bg-bhm-orange/10 flex items-center justify-center flex-shrink-0">
                   <MapPin className="text-bhm-orange w-6 h-6" />
                 </div>
                 <div className="text-gray-300">
                   Rumenački put 38<br />
-                  Novi Sad, Srbija
+                  {t.addressLine2}
                 </div>
               </div>
             </div>
@@ -115,16 +118,16 @@ export default function Contact() {
             <div className="relative z-10 flex items-start gap-4 py-4 bg-white/5 rounded-xl px-6 mb-6">
               <Clock className="text-bhm-orange w-6 h-6 flex-shrink-0 mt-1" />
               <div className="text-gray-300 font-medium space-y-1">
-                <p className="text-white mb-2">Radno vreme</p>
-                <p className="text-sm">Pon do Pet: 08:00 do 16:00</p>
-                <p className="text-sm">Subota: 08:00 do 14:00</p>
-                <p className="text-sm">Nedelja: Neradni dan</p>
+                <p className="text-white mb-2">{t.hoursHeading}</p>
+                <p className="text-sm">{t.hoursWeekdays}</p>
+                <p className="text-sm">{t.hoursSaturday}</p>
+                <p className="text-sm">{t.hoursSunday}</p>
               </div>
             </div>
 
             <div className="relative z-10 py-4 bg-white/5 rounded-xl px-6 text-sm text-gray-400 leading-relaxed border border-white/5">
-              <strong className="text-gray-300 block mb-1">COAL PROMET DOO PREDUZEĆE ZA TRGOVINU I USLUGE, NOVI SAD</strong>
-              OGRANAK BHM Energy<br />
+              <strong className="text-gray-300 block mb-1">{t.companyName}</strong>
+              {t.branchName}<br />
               PIB: 104234254<br />
               MB: 20120754
             </div>
@@ -139,7 +142,7 @@ export default function Contact() {
           >
             <form onSubmit={handleSubmit} className="relative z-10 space-y-5">
               <div>
-                <label htmlFor="name" className={labelStyles}>Ime i prezime</label>
+                <label htmlFor="name" className={labelStyles}>{t.form.nameLabel}</label>
                 <input
                   type="text"
                   id="name"
@@ -148,12 +151,12 @@ export default function Contact() {
                   onChange={handleChange}
                   required
                   className={inputStyles}
-                  placeholder="Unesite vaše ime i prezime"
+                  placeholder={t.form.namePlaceholder}
                 />
               </div>
 
               <div>
-                <label htmlFor="phone" className={labelStyles}>Telefon</label>
+                <label htmlFor="phone" className={labelStyles}>{t.form.phoneLabel}</label>
                 <input
                   type="tel"
                   id="phone"
@@ -162,12 +165,12 @@ export default function Contact() {
                   onChange={handleChange}
                   required
                   className={inputStyles}
-                  placeholder="Unesite vaš broj telefona"
+                  placeholder={t.form.phonePlaceholder}
                 />
               </div>
 
               <div>
-                <label htmlFor="email" className={labelStyles}>Email</label>
+                <label htmlFor="email" className={labelStyles}>{t.form.emailLabel}</label>
                 <input
                   type="email"
                   id="email"
@@ -176,13 +179,13 @@ export default function Contact() {
                   onChange={handleChange}
                   required
                   className={inputStyles}
-                  placeholder="Unesite vašu email adresu"
+                  placeholder={t.form.emailPlaceholder}
                 />
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="location" className={labelStyles}>Lokacija objekta</label>
+                  <label htmlFor="location" className={labelStyles}>{t.form.locationLabel}</label>
                   <input
                     type="text"
                     id="location"
@@ -190,11 +193,11 @@ export default function Contact() {
                     value={formData.location}
                     onChange={handleChange}
                     className={inputStyles}
-                    placeholder="Grad ili opština"
+                    placeholder={t.form.locationPlaceholder}
                   />
                 </div>
                 <div>
-                  <label htmlFor="propertyType" className={labelStyles}>Tip objekta</label>
+                  <label htmlFor="propertyType" className={labelStyles}>{t.form.propertyTypeLabel}</label>
                   <select
                     id="propertyType"
                     name="propertyType"
@@ -202,17 +205,16 @@ export default function Contact() {
                     onChange={handleChange}
                     className={`${inputStyles} appearance-none`}
                   >
-                    <option value="" disabled>Izaberite tip objekta</option>
-                    <option value="Stan">Stan</option>
-                    <option value="Kuca">Kuća</option>
-                    <option value="Poslovni prostor">Poslovni prostor</option>
-                    <option value="Industrija">Industrija</option>
+                    <option value="" disabled>{t.form.propertyTypePlaceholder}</option>
+                    {t.form.propertyTypes.map((pt) => (
+                      <option key={pt.value} value={pt.value}>{pt.label}</option>
+                    ))}
                   </select>
                 </div>
               </div>
 
               <div>
-                <label htmlFor="message" className={labelStyles}>Poruka</label>
+                <label htmlFor="message" className={labelStyles}>{t.form.messageLabel}</label>
                 <textarea
                   id="message"
                   name="message"
@@ -220,19 +222,19 @@ export default function Contact() {
                   onChange={handleChange}
                   rows={4}
                   className={`${inputStyles} resize-none`}
-                  placeholder="Opišite vaš projekat ili postavite pitanje..."
+                  placeholder={t.form.messagePlaceholder}
                 ></textarea>
               </div>
 
               {submitStatus === 'success' && (
                 <div className="bg-green-500/10 border border-green-500/20 text-green-400 p-4 rounded-xl text-center">
-                  Vaš upit je uspešno poslat! Javićemo vam se uskoro.
+                  {t.form.success}
                 </div>
               )}
-              
+
               {submitStatus === 'error' && (
                 <div className="bg-red-500/10 border border-red-500/20 text-red-400 p-4 rounded-xl text-center">
-                  Došlo je do greške pri slanju upita. Pokušajte ponovo kasnije ili nas pozovite.
+                  {t.form.error}
                 </div>
               )}
 
@@ -241,7 +243,7 @@ export default function Contact() {
                 disabled={isSubmitting}
                 className="btn-electric w-full flex items-center justify-center gap-2 mt-4 py-3 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {isSubmitting ? 'Slanje u toku...' : 'Pošalji Upit'}
+                {isSubmitting ? t.form.submitting : t.form.submit}
                 {!isSubmitting && <Send className="w-5 h-5" />}
               </button>
             </form>

@@ -3,9 +3,13 @@
 import { useState, useEffect } from "react";
 import { ArrowUp } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLanguage } from "@/context/LanguageContext";
+import { translations } from "@/data/translations";
 
 export default function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
+  const { lang } = useLanguage();
+  const t = translations[lang].floating;
 
   useEffect(() => {
     const toggleVisibility = () => {
@@ -30,8 +34,8 @@ export default function ScrollToTop() {
           transition={{ duration: 0.2 }}
           onClick={scrollToTop}
           className="fixed bottom-6 left-6 z-50 bg-bhm-orange hover:bg-orange-600 text-white p-3 rounded-full shadow-lg shadow-bhm-orange/30 hover:shadow-bhm-orange/50 transition-all duration-300 group"
-          aria-label="Vrati me na vrh"
-          title="Vrati me na vrh"
+          aria-label={t.scrollTop}
+          title={t.scrollTop}
         >
           <ArrowUp className="w-5 h-5 group-hover:-translate-y-0.5 transition-transform" />
         </motion.button>

@@ -26,6 +26,7 @@ export const metadata: Metadata = {
 };
 
 import FloatingContact from '@/components/ui/FloatingContact';
+import { LanguageProvider } from '@/context/LanguageContext';
 
 export default function RootLayout({
   children,
@@ -35,8 +36,10 @@ export default function RootLayout({
   return (
     <html lang="sr" className="dark">
       <body className="antialiased">
-        {children}
-        <FloatingContact />
+        <LanguageProvider>
+          {children}
+          <FloatingContact />
+        </LanguageProvider>
       </body>
     </html>
   );
