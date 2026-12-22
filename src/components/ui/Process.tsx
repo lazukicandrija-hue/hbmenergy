@@ -53,8 +53,8 @@ export default function Process() {
                         stroke="currentColor"
                         strokeWidth="2"
                         strokeDasharray="6 6"
-                        initial={{ pathLength: 0, opacity: 0 }}
-                        whileInView={{ pathLength: 1, opacity: 1 }}
+                        initial={{ pathLength: 0, opacity: 0 } as any}
+                        whileInView={{ pathLength: 1, opacity: 1 } as any}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8, delay: index * 0.2 + 0.3 }}
                       />
@@ -74,8 +74,8 @@ export default function Process() {
                         stroke="currentColor"
                         strokeWidth="2"
                         strokeDasharray="6 6"
-                        initial={{ pathLength: 0, opacity: 0 }}
-                        whileInView={{ pathLength: 1, opacity: 1 }}
+                        initial={{ pathLength: 0, opacity: 0 } as any}
+                        whileInView={{ pathLength: 1, opacity: 1 } as any}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8, delay: index * 0.2 + 0.3 }}
                       />

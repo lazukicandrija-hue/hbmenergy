@@ -47,8 +47,8 @@ const EnergyBackground = () => {
           stroke="#F15A29"
           strokeWidth="3"
           strokeLinecap="round"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: [0, 1, 0] }}
+          initial={{ pathLength: 0, opacity: 0 } as any}
+          animate={{ pathLength: 1, opacity: [0, 1, 0] } as any}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", times: [0, 0.5, 1] }}
           style={{ filter: "drop-shadow(0 0 8px #F15A29)" }}
         />
@@ -61,8 +61,8 @@ const EnergyBackground = () => {
           stroke="#3b82f6"
           strokeWidth="4"
           strokeLinecap="round"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: [0, 1, 0] }}
+          initial={{ pathLength: 0, opacity: 0 } as any}
+          animate={{ pathLength: 1, opacity: [0, 1, 0] } as any}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1, times: [0, 0.5, 1] }}
           style={{ filter: "drop-shadow(0 0 12px #3b82f6)" }}
         />
@@ -75,8 +75,8 @@ const EnergyBackground = () => {
           stroke="#F15A29"
           strokeWidth="2"
           strokeLinecap="square"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: [0, 0.8, 0] }}
+          initial={{ pathLength: 0, opacity: 0 } as any}
+          animate={{ pathLength: 1, opacity: [0, 0.8, 0] } as any}
           transition={{ duration: 6, repeat: Infinity, ease: "linear", delay: 2 }}
           strokeDasharray="20 40"
           style={{ filter: "drop-shadow(0 0 6px #F15A29)" }}
